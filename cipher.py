@@ -17,20 +17,26 @@ def encrypt(message, key):
             ciphertext[column] += message[pointer]
             pointer += key
 
-    #return the value 
+    #comboine and  return the results 
     return ''.join(ciphertext)
 
 
+#decryption function
 def decrypt(ciphertext, key):
+    #divide the known number of columns by key  
     num_columns = math.ceil(len(ciphertext) / key)
+
+    #specify number of rows by number of key 
     num_rows = key
     num_shaded_boxes = (num_columns * num_rows) - len(ciphertext)
 
+    #plaintext value multiplied by number of columns 
     plaintext = [''] * num_columns
 
     column = 0
     row = 0
 
+    # if Symbol is in the ciphertesxt
     for symbol in ciphertext:
         plaintext[column] += symbol
         column += 1
@@ -42,7 +48,7 @@ def decrypt(ciphertext, key):
     return ''.join(plaintext)
 
 
-message = "HELLOTHISISACIPHER"
+message = "HELLO THIS IS A ( CIPHER"
 key = 4
 
 encrypted = encrypt(message, key)
